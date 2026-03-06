@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBC 6 Minute English 学习助手</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+        :root {
+            --bg: #e9eef5;
+            --surface: rgba(255, 255, 255, 0.88);
+            --surface-strong: #ffffff;
+            --text: #11203b;
+            --muted: #5f6f89;
+            --line: rgba(17, 32, 59, 0.1);
+            --primary: #1b5cff;
+            --primary-deep: #0b2a7a;
+            --accent: #ff7a59;
+            --shadow: 0 20px 60px rgba(35, 56, 102, 0.12);
+            --shadow-soft: 0 10px 30px rgba(35, 56, 102, 0.08);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(27, 92, 255, 0.18), transparent 28%),
+                radial-gradient(circle at top right, rgba(255, 122, 89, 0.16), transparent 24%),
+                linear-gradient(180deg, #f4f7fb 0%, var(--bg) 100%);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(17, 32, 59, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(17, 32, 59, 0.03) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 85%);
+        }
+
+        .page {
+            width: min(1240px, calc(100% - 32px));
+            margin: 32px auto 40px;
+        }
+
+        .shell {
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 32px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .hero {
+            position: relative;
+            padding: 30px 44px 54px;
+            background:
+                linear-gradient(135deg, rgba(11, 42, 122, 0.96), rgba(27, 92, 255, 0.86) 58%, rgba(86, 170, 255, 0.72)),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0));
+            color: #fff;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            right: -120px;
+            top: -90px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 48px rgba(255, 255, 255, 0.04);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 14px 0 10px;
+            max-width: 640px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 0.98;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-copy {
+            max-width: 560px;
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        .main {
+            padding: 32px;
+        }
+
+        .panel {
+            background: var(--surface-strong);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-soft);
+            padding: 26px;
+        }
+
+        .search-panel {
+            margin-top: -46px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            margin: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            letter-spacing: -0.03em;
+        }
+
+        .section-note {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 14px;
+            align-items: end;
+            max-width: 980px;
+        }
+
+        .form-group {
+            margin: 0;
+        }
+
+        .search-input-wrap {
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 17px 54px 17px 18px;
+            border: 1px solid rgba(17, 32, 59, 0.12);
+            border-radius: 16px;
+            background: #f7f9fc;
+            color: var(--text);
+            font-size: 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: rgba(27, 92, 255, 0.42);
+            box-shadow: 0 0 0 4px rgba(27, 92, 255, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .clear-search-btn {
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(17, 32, 59, 0.08);
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            transform: translateY(-50%);
+            box-shadow: none;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+
+        .clear-search-btn.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .clear-search-btn:hover {
+            transform: translateY(-50%);
+            background: rgba(17, 32, 59, 0.14);
+            color: var(--text);
+            box-shadow: none;
+        }
+
+        .search-submit-btn {
+            height: 54px;
+            padding: 0 26px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 14px 30px rgba(27, 92, 255, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 34px rgba(27, 92, 255, 0.34);
+        }
+
+        .error {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            color: #9f1d2f;
+            background: #fff2f4;
+            border: 1px solid #ffd4dc;
+            font-size: 14px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            margin-top: 24px;
+        }
+
+        .trending-tags {
+            display: grid;
+            grid-template-columns: minmax(300px, 420px) 1fr;
+            gap: 20px;
+            align-items: center;
+            padding: 22px 24px;
+            border-radius: var(--radius-xl);
+            background:
+                linear-gradient(135deg, #10224a, #203d7c 65%, #2d64ff),
+                radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), transparent 38%);
+            color: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .trending-intro {
+            max-width: 420px;
+        }
+
+        .trending-title {
+            margin: 0 0 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+        }
+
+        .trending-copy {
+            margin: 0 0 16px;
+            color: rgba(255, 255, 255, 0.74);
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: nowrap;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-content: center;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            min-height: 38px;
+            padding: 0 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-size: 14px;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .tag:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .tag.is-active {
+            background: rgba(255, 255, 255, 0.24);
+            border-color: rgba(255, 255, 255, 0.44);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .year-panel {
+            padding: 18px 20px 16px;
+            scroll-margin-top: 24px;
+        }
+
+        .year-panel .section-head {
+            margin-bottom: 12px;
+        }
+
+        .year-panel .section-title {
+            font-size: 20px;
+        }
+
+        .year-panel .section-note {
+            font-size: 13px;
+        }
+
+        .year-selector {
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .year-buttons {
+            display: flex;
+            gap: 8px;
+            min-width: max-content;
+        }
+
+        .year-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            padding: 0 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            border: 1px solid rgba(17, 32, 59, 0.1);
+            background: #f8faff;
+            color: var(--muted);
+            font-size: 13px;
+            transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .year-btn:hover {
+            transform: translateY(-2px);
+            color: var(--primary);
+            border-color: rgba(27, 92, 255, 0.3);
+        }
+
+        .year-btn.active {
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+            border-color: transparent;
+            box-shadow: 0 10px 22px rgba(27, 92, 255, 0.22);
+        }
+
+        .episode-list {
+            margin-top: 28px;
+            scroll-margin-top: 24px;
+        }
+
+        .list-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .list-title {
+            margin: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            letter-spacing: -0.03em;
+        }
+
+        .list-copy {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .list-status {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            min-height: 34px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: #edf3ff;
+            color: #2e58be;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .topic-clear-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 34px;
+            padding: 0 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            border: 1px solid rgba(17, 32, 59, 0.1);
+            background: #f6f8fc;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+        }
+
+        .topic-clear-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(27, 92, 255, 0.28);
+            color: var(--primary);
+            background: #fff;
+        }
+
+        .episode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .episode-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 360px;
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid rgba(17, 32, 59, 0.08);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+        }
+
+        .episode-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(27, 92, 255, 0.22);
+            box-shadow: 0 24px 50px rgba(35, 56, 102, 0.16);
+        }
+
+        .episode-cover {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #cad8f6, #eaf1ff);
+        }
+
+        .episode-cover::after {
+            content: '';
+            position: absolute;
+            inset: auto 14px 14px auto;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.08);
+        }
+
+        .episode-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .episode-card:hover .episode-cover img {
+            transform: scale(1.06);
+        }
+
+        .episode-placeholder {
+            height: 100%;
+            display: flex;
+            align-items: end;
+            padding: 22px;
+            background: linear-gradient(135deg, #1644bf, #56aaff);
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .episode-placeholder strong {
+            max-width: 80%;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+
+        .episode-content {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            padding: 18px 18px 16px;
+        }
+
+        .episode-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .episode-number,
+        .episode-year {
+            display: inline-flex;
+            align-items: center;
+            min-height: 30px;
+            padding: 0 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .episode-number {
+            background: #edf3ff;
+            color: #2e58be;
+        }
+
+        .episode-year {
+            background: #fff2eb;
+            color: #c24e2b;
+        }
+
+        .episode-title {
+            margin: 0;
+            font-size: 20px;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .episode-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(17, 32, 59, 0.08);
+        }
+
+        .episode-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .episode-link::after {
+            content: '→';
+            transition: transform 0.2s ease;
+        }
+
+        .episode-card:hover .episode-link::after {
+            transform: translateX(4px);
+        }
+
+        .loading,
+        .empty-state {
+            padding: 34px 24px;
+            border-radius: var(--radius-xl);
+            background: #fff;
+            border: 1px solid var(--line);
+            text-align: center;
+            color: var(--muted);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .empty-state strong {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            color: var(--text);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .pagination-btn,
+        .pagination-ellipsis {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+        }
+
+        .pagination-btn {
+            text-decoration: none;
+            color: var(--muted);
+            background: #fff;
+            border: 1px solid rgba(17, 32, 59, 0.08);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .pagination-btn:hover {
+            transform: translateY(-2px);
+            color: var(--primary);
+            border-color: rgba(27, 92, 255, 0.22);
+        }
+
+        .pagination-btn.active {
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+            border-color: transparent;
+        }
+
+        .pagination-btn.is-disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-top: 18px;
+            padding: 0 8px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 960px) {
+            .trending-tags {
+                grid-template-columns: 1fr;
+            }
+
+            .trending-intro {
+                max-width: none;
+            }
+
+            .trending-copy {
+                white-space: normal;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                width: min(100% - 20px, 1240px);
+                margin-top: 12px;
+            }
+
+            .hero,
+            .main {
+                padding: 22px;
+            }
+
+            .search-panel {
+                margin-top: -24px;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .search-submit-btn {
+                width: 100%;
+            }
+
+            .list-head,
+            .footer,
+            .section-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .episode-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .episode-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('episode_title');
+            const clearSearchButton = document.getElementById('clear-search');
+            const resetSearchUrl = "{{ url_for('index', year=selected_year, page=1) }}";
+            let isComposing = false;
+
+            function updateClearButton() {
+                if (!searchInput || !clearSearchButton) {
+                    return;
+                }
+
+                clearSearchButton.classList.toggle('is-visible', searchInput.value.trim() !== '');
+            }
+
+            if (searchInput) {
+                updateClearButton();
+
+                searchInput.addEventListener('compositionstart', function() {
+                    isComposing = true;
+                });
+
+                searchInput.addEventListener('compositionend', function() {
+                    isComposing = false;
+                    updateClearButton();
+
+                    if (searchInput.value.trim() === '') {
+                        window.location.href = resetSearchUrl;
+                    }
+                });
+
+                searchInput.addEventListener('input', function() {
+                    updateClearButton();
+
+                    if (isComposing) {
+                        return;
+                    }
+
+                    if (searchInput.value.trim() === '') {
+                        window.location.href = resetSearchUrl;
+                    }
+                });
+
+                searchInput.addEventListener('keydown', function(event) {
+                    if (event.key === 'Enter' && isComposing) {
+                        event.preventDefault();
+                    }
+                });
+            }
+
+            if (clearSearchButton) {
+                clearSearchButton.addEventListener('click', function() {
+                    if (!searchInput) {
+                        return;
+                    }
+
+                    searchInput.value = '';
+                    updateClearButton();
+                    window.location.href = resetSearchUrl;
+                });
+            }
+
+            if (!window.location.hash) {
+                return;
+            }
+
+            const target = document.querySelector(window.location.hash);
+            if (!target) {
+                return;
+            }
+
+            window.requestAnimationFrame(function() {
+                target.scrollIntoView({ behavior: 'auto', block: 'start' });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="page">
+        <div class="shell">
+            <section class="hero">
+                <span class="hero-badge">6 Minute English Archive</span>
+                <h1>把 BBC 6 Minute English 做成更顺手的学习入口。</h1>
+                <p class="hero-copy">支持标题搜索、年份筛选、热门主题浏览和节目详情跳转，适合快速找素材、做精听和生成学习笔记。</p>
+            </section>
+
+            <main class="main">
+                <section class="panel search-panel">
+                    <div class="section-head">
+                        <div>
+                            <h2 class="section-title">搜索节目</h2>
+                            <p class="section-note">输入关键词、主题词或完整标题，快速定位到你要学的那一期。</p>
+                        </div>
+                    </div>
+                    <form method="POST">
+                        <div class="form-group">
+                            <label for="episode_title">节目标题 / 关键词</label>
+                            <div class="search-input-wrap">
+                                <input type="text" id="episode_title" name="episode_title" value="{{ search_query }}" placeholder="例如：climate change, AI at work, food culture">
+                                <button type="button" id="clear-search" class="clear-search-btn" aria-label="清空搜索">×</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="search-submit-btn">搜索节目</button>
+                    </form>
+                    {% if error %}
+                    <div class="error">{{ error }}</div>
+                    {% endif %}
+                </section>
+
+                {% if trending_tags %}
+                <section class="trending-block">
+                    <div class="trending-tags">
+                        <div class="trending-intro">
+                            <h3 class="trending-title">Trending Topics</h3>
+                            <p class="trending-copy">从高频主题切入，快速进入你感兴趣的学习方向。</p>
+                        </div>
+                        <div class="tags-container">
+                            {% for tag in trending_tags %}
+                            <a class="tag {{ 'is-active' if selected_topic == tag['key'] else '' }}" href="{{ url_for('index', topic=tag['key'], year='all', page=1) }}#episode-list">{{ tag['label'] }}</a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </section>
+                {% endif %}
+
+                <section class="year-block" id="year-filter">
+                    <div class="panel year-panel">
+                        <div class="section-head">
+                            <div>
+                                <h3 class="section-title">按年份浏览</h3>
+                                <p class="section-note">从最近年份回看，通常更容易匹配时事和常用表达。</p>
+                            </div>
+                        </div>
+                        <div class="year-selector">
+                            <div class="year-buttons">
+                                <a href="{{ url_for('index', year='all', q=search_query, topic=selected_topic, page=1) }}#year-filter" class="year-btn {{ 'active' if selected_year == 'all' else '' }}">全部</a>
+                                {% for year in sorted_years %}
+                                <a href="{{ url_for('index', year=year, q=search_query, topic=selected_topic, page=1) }}#year-filter" class="year-btn {{ 'active' if selected_year == year else '' }}">{{ year }}</a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="episode-list" id="episode-list">
+                    <div class="list-head">
+                        <div>
+                            <h2 class="list-title">节目列表</h2>
+                            <div class="list-status">
+                                {% if selected_topic_meta %}
+                                <span class="status-chip">当前主题：{{ selected_topic_meta['label'] }}</span>
+                                <a class="topic-clear-btn" href="{{ url_for('index', year=selected_year, q=search_query, page=1) }}#episode-list">清除主题</a>
+                                {% endif %}
+                                {% if search_query %}
+                                <span class="status-chip">当前搜索词：{{ search_query }}</span>
+                                <a class="topic-clear-btn" href="{{ url_for('index', year=selected_year, topic=selected_topic, page=1) }}#episode-list">清除搜索</a>
+                                {% endif %}
+                            </div>
+                            {% if not selected_topic_meta and not search_query %}
+                            <p class="list-copy">浏览全部节目，点击卡片查看详情和资源入口。</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if episodes %}
+                    <div class="episode-grid">
+                        {% for episode in episodes %}
+                        <a class="episode-card" href="{{ url_for('episode_detail', title=episode.title, back=request.full_path.rstrip('?')) }}">
+                            <div class="episode-cover">
+                                {% if episode.cover_image %}
+                                <img src="{{ episode.cover_image }}" alt="{{ episode.title }} cover">
+                                {% else %}
+                                <div class="episode-placeholder">
+                                    <strong>6 Minute English</strong>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="episode-content">
+                                <div class="episode-header">
+                                    {% if episode.number %}
+                                    <span class="episode-number">EP {{ episode.number }}</span>
+                                    {% endif %}
+                                    <span class="episode-year">{{ episode.year }}</span>
+                                </div>
+                                <h3 class="episode-title">{{ episode.title }}</h3>
+                                <div class="episode-meta">
+                                    <span class="episode-link">查看详情</span>
+                                </div>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+
+                    {% if total_pages > 1 %}
+                    <div class="pagination">
+                        {% if page > 1 %}
+                        <a href="{{ url_for('index', year=selected_year, page=page-1, q=search_query, topic=selected_topic) }}#episode-list" class="pagination-btn">&lt;</a>
+                        {% else %}
+                        <span class="pagination-btn is-disabled">&lt;</span>
+                        {% endif %}
+
+                        {% for p in page_range %}
+                        {% if p == '...' %}
+                        <span class="pagination-ellipsis">...</span>
+                        {% else %}
+                        <a href="{{ url_for('index', year=selected_year, page=p, q=search_query, topic=selected_topic) }}#episode-list" class="pagination-btn {{ 'active' if p == page else '' }}">{{ p }}</a>
+                        {% endif %}
+                        {% endfor %}
+
+                        {% if page < total_pages %}
+                        <a href="{{ url_for('index', year=selected_year, page=page+1, q=search_query, topic=selected_topic) }}#episode-list" class="pagination-btn">&gt;</a>
+                        {% else %}
+                        <span class="pagination-btn is-disabled">&gt;</span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    {% elif search_query or selected_topic or error %}
+                    <div class="empty-state">
+                        <strong>没有找到匹配结果</strong>
+                        {{ error or '试试更短的关键词，或者先切回“全部”年份浏览。' }}
+                    </div>
+                    {% else %}
+                    <div class="loading">正在获取节目列表，请稍候。</div>
+                    {% endif %}
+                </section>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <span>© 2026 BBC Agent</span>
+            <span>BBC 6 Minute English 学习助手</span>
+        </footer>
+    </div>
+</body>
+</html>

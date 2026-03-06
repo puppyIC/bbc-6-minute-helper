@@ -1,0 +1,18 @@
+﻿[Unit]
+Description=BBC Agent Flask Service
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/bbc_agent
+EnvironmentFile=/opt/bbc_agent/.env
+ExecStart=/opt/bbc_agent/.venv/bin/python /opt/bbc_agent/run_prod.py
+Restart=always
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

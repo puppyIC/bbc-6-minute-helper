@@ -1,0 +1,90 @@
+{
+  "episode_number": "000000",
+  "title": "Episode Title",
+  "generated_at": "2026-03-04T15:00:00",
+  "modules": {
+    "summary": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "Bilingual summary",
+      "content": {
+        "text_en": "Write a concise English summary of the episode here.",
+        "text_zh": "在这里写一段中文辅助摘要。"
+      }
+    },
+    "transcript": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "Dialogue-only transcript",
+      "content": {
+        "paragraphs_en": [
+          "Speaker A: Write the original dialogue line here.",
+          "Speaker B: Write the next original dialogue line here."
+        ]
+      }
+    },
+    "vocabulary": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "Vocabulary items",
+      "content": [
+        {
+          "term": "word or phrase",
+          "definition_en": "Write the English definition here.",
+          "definition_zh": "在这里写中文辅助释义。",
+          "example_en": "Write one English example sentence here."
+        }
+      ]
+    },
+    "expressions": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "Useful expressions",
+      "content": [
+        {
+          "expression": "useful expression",
+          "meaning_en": "Explain the meaning in English.",
+          "meaning_zh": "在这里写中文辅助解释。",
+          "example_en": "Write one natural English example sentence here."
+        }
+      ]
+    },
+    "cultural_notes": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "Cultural notes",
+      "content": [
+        {
+          "title_en": "Cultural point title",
+          "text_en": "Explain the cultural or contextual point in English.",
+          "text_zh": "在这里写中文辅助说明。"
+        }
+      ]
+    },
+    "practice": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "Practice tasks",
+      "content": [
+        {
+          "question_en": "Comprehension",
+          "prompt_en": "Write the English task prompt here.",
+          "prompt_zh": "在这里写中文辅助题目说明。"
+        },
+        {
+          "question_en": "Discussion",
+          "prompt_en": "Write a discussion task in English here.",
+          "prompt_zh": "在这里写中文辅助讨论题。"
+        },
+        {
+          "question_en": "Writing task",
+          "prompt_en": "Write a short writing task in English here.",
+          "prompt_zh": "在这里写中文辅助写作题。"
+        }
+      ]
+    }
+  },
+  "files": {
+    "html": "ep_000000_Episode_Title.html"
+  }
+}

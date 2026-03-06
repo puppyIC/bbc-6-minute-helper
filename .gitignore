@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual env
+.venv/
+
+# Test artifacts
+.pytest_cache/
+pytest-cache-files-*/
+
+# OS files
+.DS_Store
+
+# Runtime caches
+cache/analytics/*.json
+
+# Runtime logs
+logs/
+
+# Local workspace metadata
+.codex/
+
+# Local env secrets
+.env
+.env.*
+!.env.example
+
+# Runtime/content data keep out of git
+data/

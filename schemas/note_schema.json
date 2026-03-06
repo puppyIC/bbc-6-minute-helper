@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/note_schema.json",
+  "title": "BBC Note Manifest",
+  "type": "object",
+  "required": [
+    "episode_number",
+    "title",
+    "generated_at",
+    "modules",
+    "files"
+  ],
+  "properties": {
+    "episode_number": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modules": {
+      "type": "object",
+      "required": [
+        "summary",
+        "transcript",
+        "vocabulary",
+        "expressions",
+        "cultural_notes",
+        "practice"
+      ],
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/summaryModule"
+        },
+        "transcript": {
+          "$ref": "#/$defs/transcriptModule"
+        },
+        "vocabulary": {
+          "$ref": "#/$defs/vocabularyModule"
+        },
+        "expressions": {
+          "$ref": "#/$defs/expressionsModule"
+        },
+        "cultural_notes": {
+          "$ref": "#/$defs/culturalNotesModule"
+        },
+        "practice": {
+          "$ref": "#/$defs/practiceModule"
+        }
+      },
+      "additionalProperties": true
+    },
+    "files": {
+      "type": "object",
+      "required": [
+        "html"
+      ],
+      "properties": {
+        "html": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "baseModule": {
+      "type": "object",
+      "required": [
+        "available",
+        "status_text",
+        "detail",
+        "content"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "status_text": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "summaryModule": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModule"
+        },
+        {
+          "properties": {
+            "content": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "text_en": {
+                  "type": "string"
+                },
+                "text_zh": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        }
+      ]
+    },
+    "transcriptModule": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModule"
+        },
+        {
+          "properties": {
+            "content": {
+              "type": "object",
+              "properties": {
+                "paragraphs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "paragraphs_en": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        }
+      ]
+    },
+    "vocabularyModule": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModule"
+        },
+        {
+          "properties": {
+            "content": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "term"
+                ],
+                "properties": {
+                  "term": {
+                    "type": "string"
+                  },
+                  "definition": {
+                    "type": "string"
+                  },
+                  "definition_en": {
+                    "type": "string"
+                  },
+                  "definition_zh": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "string"
+                  },
+                  "example_en": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expressionsModule": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModule"
+        },
+        {
+          "properties": {
+            "content": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "expression"
+                ],
+                "properties": {
+                  "expression": {
+                    "type": "string"
+                  },
+                  "meaning": {
+                    "type": "string"
+                  },
+                  "meaning_en": {
+                    "type": "string"
+                  },
+                  "meaning_zh": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "string"
+                  },
+                  "example_en": {
+                    "type": "string"
+                  },
+                  "usage": {
+                    "type": "string"
+                  },
+                  "usage_en": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "culturalNotesModule": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModule"
+        },
+        {
+          "properties": {
+            "content": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "title_en": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "text_en": {
+                    "type": "string"
+                  },
+                  "text_zh": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "practiceModule": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseModule"
+        },
+        {
+          "properties": {
+            "content": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "question_en": {
+                    "type": "string"
+                  },
+                  "prompt": {
+                    "type": "string"
+                  },
+                  "prompt_en": {
+                    "type": "string"
+                  },
+                  "prompt_zh": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

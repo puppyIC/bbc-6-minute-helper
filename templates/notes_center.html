@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ episode.title }} - 学习笔记模块</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+        :root {
+            --bg: #eef3ff;
+            --surface: rgba(255, 255, 255, 0.92);
+            --surface-strong: #ffffff;
+            --text: #172554;
+            --muted: #64748b;
+            --line: rgba(23, 37, 84, 0.08);
+            --primary: #3459f5;
+            --primary-deep: #1f3aa8;
+            --primary-soft: #edf2ff;
+            --success: #13804d;
+            --success-soft: #eaf8f0;
+            --radius-xl: 30px;
+            --radius-lg: 22px;
+            --radius-md: 18px;
+            --shadow: 0 24px 70px rgba(31, 58, 168, 0.14);
+            --shadow-soft: 0 14px 34px rgba(31, 58, 168, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Noto Sans SC', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(52, 89, 245, 0.14), transparent 22%),
+                radial-gradient(circle at top right, rgba(167, 139, 250, 0.12), transparent 24%),
+                linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+        }
+
+        .page {
+            width: min(1080px, calc(100% - 28px));
+            margin: 24px auto 36px;
+        }
+
+        .shell {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 34px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            backdrop-filter: blur(18px);
+        }
+
+        .hero {
+            padding: 28px 28px 22px;
+            background: linear-gradient(180deg, rgba(31, 58, 168, 0.06), rgba(31, 58, 168, 0));
+        }
+
+        .hero-card {
+            padding: 26px;
+            border-radius: var(--radius-xl);
+            background: var(--surface-strong);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            min-height: 34px;
+            padding: 0 12px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .title {
+            margin: 18px 0 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.04;
+            letter-spacing: -0.04em;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .error {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            color: #9f1d2f;
+            background: #fff2f4;
+            border: 1px solid #ffd4dc;
+            font-size: 14px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(280px, 320px);
+            gap: 22px;
+            padding: 0 28px 28px;
+        }
+
+        .panel {
+            background: var(--surface-strong);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-soft);
+            padding: 24px;
+        }
+
+        .panel h2,
+        .panel h3 {
+            margin: 0 0 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            letter-spacing: -0.03em;
+        }
+
+        .panel p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+            align-items: stretch;
+        }
+
+        .module-option {
+            position: relative;
+        }
+
+        .module-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .module-card {
+            display: grid;
+            gap: 8px;
+            height: 100%;
+            align-content: start;
+            padding: 18px;
+            border-radius: 22px;
+            background: linear-gradient(180deg, #ffffff, #f9fbff);
+            border: 1px solid rgba(23, 37, 84, 0.08);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(52, 89, 245, 0.26);
+            box-shadow: 0 16px 32px rgba(31, 58, 168, 0.1);
+        }
+
+        .module-option input:checked + .module-card {
+            border-color: rgba(52, 89, 245, 0.44);
+            background: linear-gradient(180deg, #f7f9ff, #eef3ff);
+            box-shadow: 0 18px 36px rgba(52, 89, 245, 0.12);
+        }
+
+        .module-option input:disabled + .module-card {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .module-top {
+            display: flex;
+            align-items: start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .module-title {
+            margin: 0;
+            font-size: 19px;
+            line-height: 1.2;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .module-check {
+            flex: 0 0 28px;
+            width: 28px;
+            height: 28px;
+            border-radius: 10px;
+            border: 1px solid rgba(23, 37, 84, 0.12);
+            background: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            font-size: 16px;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .module-option input:checked + .module-card .module-check {
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+            border-color: transparent;
+        }
+
+        .module-status {
+            display: inline-flex;
+            align-items: center;
+            min-height: 30px;
+            padding: 0 10px;
+            border-radius: 999px;
+            background: #f4f6fb;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .module-status.is-ready {
+            background: var(--success-soft);
+            color: var(--success);
+        }
+
+        .module-status.is-recommended {
+            background: #edf2ff;
+            color: var(--primary);
+        }
+
+        .module-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .module-detail {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .empty-block {
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 20px;
+            background: #fbfcff;
+            border: 1px dashed rgba(23, 37, 84, 0.16);
+        }
+
+        .summary-panel {
+            position: sticky;
+            top: 24px;
+            align-self: start;
+        }
+
+        .summary-stack {
+            display: grid;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .summary-item {
+            padding: 16px;
+            border-radius: 18px;
+            background: #f8faff;
+            border: 1px solid rgba(23, 37, 84, 0.08);
+        }
+
+        .summary-item strong {
+            display: block;
+            margin-bottom: 6px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+        }
+
+        .summary-actions {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 54px;
+            padding: 0 16px;
+            border-radius: 18px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+            box-shadow: 0 14px 28px rgba(52, 89, 245, 0.2);
+        }
+
+        .btn-secondary {
+            color: var(--primary-deep);
+            background: linear-gradient(135deg, #edf2ff, #e3eaff);
+            box-shadow: 0 10px 22px rgba(52, 89, 245, 0.12);
+        }
+
+        .btn-ghost {
+            color: var(--text);
+            background: #fff;
+            border-color: rgba(23, 37, 84, 0.08);
+        }
+
+        .btn[disabled] {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            color: var(--primary);
+            background: var(--surface-strong);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            box-shadow: 0 8px 24px rgba(31, 58, 168, 0.15);
+            border: 1px solid var(--line);
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-soft);
+            transform: translateX(-3px);
+            box-shadow: 0 12px 32px rgba(31, 58, 168, 0.2);
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .page {
+                width: min(100% - 16px, 1080px);
+                margin-top: 10px;
+            }
+
+            .hero,
+            .layout {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .hero-card,
+            .panel {
+                padding: 18px;
+            }
+
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <a href="{{ url_for('episode_detail', title=episode.title) }}" class="back-btn" title="返回节目详情">←</a>
+        <div class="shell">
+            <section class="hero">
+                <div class="hero-card">
+                    <span class="eyebrow">Study Notes</span>
+                    <h1 class="title">{{ episode.title }}</h1>
+                    {% if error %}
+                    <div class="error">{{ error }}</div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <div class="layout">
+                <section class="panel">
+                    <h2>学习笔记模块</h2>
+
+                    <form id="modules-form">
+                        <div class="module-grid">
+                            {% for module in modules %}
+                            <label class="module-option">
+                                <input type="checkbox" name="module" value="{{ module.key }}" {% if module.key in selected_modules %}checked{% endif %} {% if not module.available %}disabled{% endif %}>
+                                <span class="module-card">
+                                    <div class="module-top">
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <h3 class="module-title">{{ module.label }}</h3>
+                                            {% if module.recommended %}
+                                            <span class="module-status is-recommended">推荐</span>
+                                            {% endif %}
+                                        </div>
+                                        <span class="module-check">✓</span>
+                                    </div>
+                                    <p class="module-detail">{{ module.description }}</p>
+                                    {% if module.detail %}
+                                    <p class="module-detail">{{ module.detail }}</p>
+                                    {% endif %}
+                                </span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </form>
+
+                    {% if not has_manifest %}
+                    <div class="empty-block">
+                        <strong>当前还没有预生成模块数据</strong>
+                        <p>这个页面结构已经接好。后续你把每期模块数据放进 `data/notes/` 后，这里就会按模块可用状态展示。</p>
+                    </div>
+                    {% endif %}
+                </section>
+
+                <aside class="panel summary-panel">
+                    <h3>下载操作</h3>
+
+                    <div class="summary-stack">
+                        <div class="summary-item">
+                            <strong>默认建议</strong>
+                            <p>摘要、原文、词汇最适合作为第一版组合。</p>
+                        </div>
+                        <div class="summary-item">
+                            <strong>适合谁</strong>
+                            <p>精读用户可优先选原文和词汇，口语用户可再加表达与练习。</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-actions">
+                        <button class="btn btn-primary" type="button" id="download-btn" {% if not has_manifest %}disabled{% endif %}>下载所选模块</button>
+                        <button class="btn btn-secondary" type="button" id="preview-btn" {% if not has_manifest %}disabled{% endif %}>在线预览</button>
+                        <button class="btn btn-ghost" type="button" id="select-recommended-btn">全选推荐模块</button>
+                        <button class="btn btn-ghost" type="button" id="clear-selection-btn">清空选择</button>
+                    </div>
+
+                    <div style="text-align: right; margin-top: 12px;">
+                        <a href="{{ url_for('episode_detail', title=episode.title) }}" class="back-link">
+                            <span>←</span>
+                            <span>返回节目详情</span>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const form = document.getElementById("modules-form");
+            const previewBtn = document.getElementById("preview-btn");
+            const downloadBtn = document.getElementById("download-btn");
+            const selectRecommendedBtn = document.getElementById("select-recommended-btn");
+            const clearSelectionBtn = document.getElementById("clear-selection-btn");
+
+            if (!form || !previewBtn || !downloadBtn) {
+                return;
+            }
+
+            const allCheckboxes = Array.from(form.querySelectorAll('input[name="module"]'));
+            const availableCheckboxes = allCheckboxes.filter((checkbox) => !checkbox.disabled);
+            const recommendedCheckboxes = availableCheckboxes.filter((checkbox) => {
+                const label = checkbox.closest(".module-option");
+                return Boolean(label && label.querySelector(".module-status.is-recommended"));
+            });
+
+            function selectedValues() {
+                return availableCheckboxes.filter((checkbox) => checkbox.checked).map((checkbox) => checkbox.value);
+            }
+
+            function updateButtons() {
+                const hasSelection = selectedValues().length > 0;
+                if (previewBtn) previewBtn.disabled = !hasSelection;
+                if (downloadBtn) downloadBtn.disabled = !hasSelection;
+            }
+
+            function buildUrl(basePath) {
+                const params = new URLSearchParams();
+                selectedValues().forEach((value) => params.append("module", value));
+                const query = params.toString();
+                return query ? `${basePath}?${query}` : basePath;
+            }
+
+            availableCheckboxes.forEach((checkbox) => {
+                checkbox.addEventListener("change", updateButtons);
+            });
+
+            if (selectRecommendedBtn) {
+                selectRecommendedBtn.addEventListener("click", () => {
+                    recommendedCheckboxes.forEach((checkbox) => {
+                        checkbox.checked = true;
+                    });
+                    updateButtons();
+                });
+            }
+
+            if (clearSelectionBtn) {
+                clearSelectionBtn.addEventListener("click", () => {
+                    availableCheckboxes.forEach((checkbox) => {
+                        checkbox.checked = false;
+                    });
+                    updateButtons();
+                });
+            }
+
+            previewBtn.addEventListener("click", () => {
+                if (previewBtn.disabled) return;
+                window.open(buildUrl("{{ url_for('notes_preview', title=episode.title) }}"), "_blank");
+            });
+
+            downloadBtn.addEventListener("click", () => {
+                if (downloadBtn.disabled) return;
+                window.location.href = buildUrl("{{ url_for('notes_download', title=episode.title) }}");
+            });
+
+            updateButtons();
+        })();
+    </script>
+</body>
+</html>

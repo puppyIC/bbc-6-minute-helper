@@ -1,0 +1,7 @@
+beautifulsoup4
+jinja2
+requests
+tqdm
+Flask
+waitress
+python-dotenv
