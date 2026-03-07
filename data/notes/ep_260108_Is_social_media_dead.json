@@ -1,0 +1,168 @@
+{
+  "episode_number": "260108",
+  "title": "Is social media dead?",
+  "generated_at": "2026-03-06T08:58:38",
+  "modules": {
+    "summary": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "双语摘要",
+      "content": {
+        "text_en": "This episode examines whether social media is dying or evolving. The programme discusses how AI-generated content is changing social media platforms, with tech giants pushing AI content that many users don't actually want. Kyle Chayka from The New Yorker explains that while AI content is currently a novelty, people may drift away from it and gravitate towards smaller online communities with authentic human voices. The episode reveals that the first electronic message was sent in 1844 by Samuel Morse.",
+        "text_zh": "本期节目探讨社交媒体是否正在消亡或演变。节目讨论了AI生成内容如何改变社交媒体平台，科技巨头正在推送许多用户实际上并不想要的AI内容。《纽约客》的Kyle Chayka解释说，虽然AI内容目前是新奇事物，但人们可能会逐渐远离它，转向拥有真实人类声音的更小在线社区。节目揭示第一条电子信息是在1844年由Samuel Morse发送的。"
+      }
+    },
+    "transcript": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "17 paragraphs",
+      "content": {
+        "paragraphs_en": [
+          "Is social media dead?",
+          "Neil:  Hello, this is 6 Minute English from BBC Learning English. I'm Neil.",
+          "Pippa:  And I'm Pippa. Whatever you think of social media, in less than a generation it has changed the internet. Facebook, Twitter, now known as X, and in the early days MySpace used to be places to post messages to friends or share photos of your breakfast. But with the rise of AI, the fun of connecting with friends changed into something much stranger, as Tristan and Asma, presenters of BBC World Service programme",
+          "The Global:  Story, found out.",
+          "Tristan Redman:  Oh... What is this? Asma Khalid I think it's a man who's supposed to look like Jesus...",
+          "Tristan Redman:  It's a man who looks a bit like... Asma Khalid ...who also looks like his dog.",
+          "Tristan Redman:  He's been AI-ed, right?",
+          "Asma Khalid:  Has to be AI-ed.",
+          "Tristan Redman:  He's holding his dog and his face looks like his dog, so he's half Jesus, half dog.",
+          "Neil:  Kyle uses the informal expression, \"Oh man!\" – an exclamation showing excitement or enthusiasm. He remembers the internet in 2016, when Twitter was full of angry political debate about the US elections. For Kyle, this shattered the illusion that the internet was fun. If something shatters your illusions, it destroys a false belief you hold, making you realise an unpleasant truth.",
+          "Pippa:  Kyle thinks social media was friendlier before – an online space to make friends, have fun and discuss the latest cultural happenings. A cultural happening is an event that embodies the values and interests of a particular group at a particular time in history. For example, the hit television show Game of Thrones was a cultural happening for millennials in the 2010s.",
+          "Neil:  So, what's the future of social media? Will the amount of AI-generated content continue to grow? Here's Kyle Chayka again, sharing his thoughts with BBC World Service's",
+          "The Global:  Story:",
+          "Kyle Chayka:  We see the large social networks and the tech behemoths leaning into generated content, and I think users don't actually want that. I think it's a novelty for now and people will drift away from it. So instead, I see people gravitating towards smaller online spaces, connecting more closely with individual voices, like creator types, and just posting less in general.",
+          "Pippa:  Kyle thinks the tech behemoths, meaning large and powerful companies, will continue pushing AI. However, many people want content which is more personal and meaningful. They think AI is a novelty – something which is new and unusual and therefore exciting, but which probably won't last.",
+          "Neil:  Instead, Kyle thinks people will gravitate towards smaller online communities. If you gravitate towards something, you are naturally drawn or attracted to it.",
+          "Pippa:  Social media has changed fast and is still in motion. It's come a long way from the first electronic messages of 1844 which you mentioned in your question, Neil. So, did I get the correct answer?\nVOCABULARY oh man! (informal) spoken exclamation used to show excitement or enthusiasm shatter an illusion destroy someone's false belief or misconception, causing them to realise the unpleasant truth cultural happening event that embodies the interests and values of a particular cultural group at a particular time in history behemoth extremely large and powerful company or organisation novelty something which is new and unusual and therefore exciting gravitate towards (something or someone) be naturally drawn or attracted to something or someone"
+        ]
+      }
+    },
+    "vocabulary": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "6 vocabulary items",
+      "content": [
+        {
+          "term": "Oh man!",
+          "definition_en": "(informal) spoken exclamation used to show excitement or enthusiasm",
+          "definition_zh": "哎呀！（非正式感叹词，表示兴奋或热情）",
+          "example_en": "Oh man! That AI-generated image is so strange."
+        },
+        {
+          "term": "shatter an illusion",
+          "definition_en": "destroy someone's false belief or misconception, causing them to realise the unpleasant truth",
+          "definition_zh": "打破幻想，粉碎错觉",
+          "example_en": "The political debates on Twitter shattered the illusion that the internet was fun."
+        },
+        {
+          "term": "cultural happening",
+          "definition_en": "event that embodies the interests and values of a particular cultural group at a particular time in history",
+          "definition_zh": "文化现象，特定时代体现特定群体价值观的事件",
+          "example_en": "Game of Thrones was a cultural happening for millennials in the 2010s."
+        },
+        {
+          "term": "behemoth",
+          "definition_en": "extremely large and powerful company or organisation",
+          "definition_zh": "巨头，庞大的企业或组织",
+          "example_en": "Tech behemoths like Meta and Google are pushing AI-generated content."
+        },
+        {
+          "term": "novelty",
+          "definition_en": "something which is new and unusual and therefore exciting",
+          "definition_zh": "新奇事物",
+          "example_en": "AI content is a novelty for now, but people may drift away from it."
+        },
+        {
+          "term": "gravitate towards",
+          "definition_en": "be naturally drawn or attracted to something or someone",
+          "definition_zh": "被吸引，倾向于",
+          "example_en": "People are gravitating towards smaller online communities."
+        }
+      ]
+    },
+    "expressions": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "4 expressions",
+      "content": [
+        {
+          "expression": "lean into",
+          "example_en": "Tech companies are leaning into AI-generated content.",
+          "meaning_en": "to embrace or focus heavily on something",
+          "meaning_zh": "倾向于，大力投入"
+        },
+        {
+          "expression": "drift away from",
+          "example_en": "People may drift away from AI-generated content.",
+          "meaning_en": "to gradually lose interest in or move away from something",
+          "meaning_zh": "逐渐远离"
+        },
+        {
+          "expression": "in motion",
+          "example_en": "Social media has changed fast and is still in motion.",
+          "meaning_en": "changing, developing, not static",
+          "meaning_zh": "在变化中，在发展中"
+        },
+        {
+          "expression": "come a long way",
+          "example_en": "Social media has come a long way from the first electronic messages.",
+          "meaning_en": "to have developed or progressed significantly",
+          "meaning_zh": "取得了很大进展"
+        }
+      ]
+    },
+    "cultural_notes": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "3 cultural notes",
+      "content": [
+        {
+          "title_en": "AI-Generated Content on Social Media",
+          "text_en": "The episode discusses how AI-generated content is flooding social media platforms. While tech giants like Meta are pushing this content, many users find it strange and unappealing. Examples include AI-generated images that blend humans with animals or create bizarre combinations.",
+          "text_zh": "节目讨论了AI生成内容如何充斥社交媒体平台。虽然Meta等科技巨头在推送这类内容，但许多用户觉得它奇怪且没有吸引力。例子包括将人类与动物混合或创造奇怪组合的AI生成图像。"
+        },
+        {
+          "title_en": "The Evolution of Social Media",
+          "text_en": "Social media has evolved from simple platforms for connecting with friends (like early Facebook and MySpace) to complex ecosystems filled with political debates, AI content, and commercial interests. The episode suggests people may return to smaller, more authentic online communities.",
+          "text_zh": "社交媒体已经从简单的与朋友联系的平台（如早期的Facebook和MySpace）演变为充满政治辩论、AI内容和商业利益的复杂生态系统。节目建议人们可能会回归更小、更真实的在线社区。"
+        },
+        {
+          "title_en": "First Electronic Message",
+          "text_en": "The episode references the first electronic message sent in 1844 by Samuel Morse, demonstrating how far communication technology has come. This was the beginning of the telegraph era, which eventually led to today's digital communication.",
+          "text_zh": "节目提到了1844年由Samuel Morse发送的第一条电子信息，展示了通信技术已经走了多远。这是电报时代的开始，最终导致了今天的数字通信。"
+        }
+      ]
+    },
+    "practice": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "Practice tasks",
+      "content": [
+        {
+          "question_en": "Comprehension",
+          "prompt_en": "What is the main topic discussed in this episode about 'Is social media dead?'?",
+          "prompt_zh": "本期节目讨论的主题是什么？请用英语简要回答。"
+        },
+        {
+          "question_en": "Discussion",
+          "prompt_en": "Based on the episode, discuss your views on the topic with a partner. What are the key points mentioned?",
+          "prompt_zh": "根据节目内容，与同伴讨论你对这个话题的看法。节目中提到了哪些要点？"
+        },
+        {
+          "question_en": "Vocabulary",
+          "prompt_en": "Use the following words in your own sentences: Oh man!, shatter an illusion, cultural happening.",
+          "prompt_zh": "用以下词汇造句：Oh man!, shatter an illusion, cultural happening。"
+        },
+        {
+          "question_en": "Writing task",
+          "prompt_en": "Write a short paragraph (50-80 words) summarizing what you learned from this episode.",
+          "prompt_zh": "写一段话（50-80词）总结你从本期节目中学到的内容。"
+        }
+      ]
+    }
+  },
+  "files": {
+    "html": "ep_260108_Is_social_media_dead.html"
+  }
+}

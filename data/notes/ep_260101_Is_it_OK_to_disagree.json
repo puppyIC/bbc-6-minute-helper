@@ -1,0 +1,164 @@
+{
+  "episode_number": "260101",
+  "title": "Is it OK to disagree?",
+  "generated_at": "2026-03-04T19:09:55",
+  "modules": {
+    "summary": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "双语摘要",
+      "content": {
+        "text_en": "This episode explores whether society is becoming more divided and how we can better handle disagreements. According to an Ipsos poll, 80% of the British population believes society is divided. Professor Paul Dolan from the London School of Economics explains that calming down before discussing disagreements leads to better decisions. He notes that it takes 15 minutes for the amygdala to calm down when we feel aroused (angry). The programme suggests that the 'silver bullet' for reducing division is to get offline and meet people with different opinions, which helps us realise they're not that different from us.",
+        "text_zh": "本期节目探讨社会是否正在变得更加分裂，以及我们如何更好地处理分歧。根据益普索民调，80%的英国人口认为社会是分裂的。伦敦经济学院的行为科学教授Paul Dolan解释说，在讨论分歧之前冷静下来可以做出更好的决定。他指出，当我们感到激动（愤怒）时，杏仁核需要15分钟才能平静下来。节目建议减少分裂的'银弹'是离开网络，与持不同意见的人见面，这有助于我们意识到他们与我们并没有那么不同。"
+      }
+    },
+    "transcript": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "13 paragraphs",
+      "content": {
+        "paragraphs_en": [
+          "Is it OK to disagree?",
+          "Neil:  But first I have a question for you, Beth. According to a recent Ipsos poll, what percentage of the British population believes society is divided? Is it: a) 20%, b) 50%, or c) 80%?",
+          "Beth:  Ooh... I'm going to say 50%.",
+          "Neil:  Well, we'll find out the answer later in the programme. Paul Dolan, professor of behavioural science at the London School of Economics, thinks we should learn how to control our emotions and be open to discussions when we disagree. Here, he explains more about how to do this on BBC World Service programme All in the Mind:",
+          "Paul Dolan:  Generally, we're going to be making better decisions, and more respectfully, if we calm down. It takes 15 minutes when you're proper aroused for the amygdala to calm down, but within a few seconds it can start calming down, right? You take a deep breath and you start feeling calmer. It's not to say that always being calm is good. Anger can be motivational and positive emotions actually can be very good for us. Generally, people make better decisions and are more engaging and more open when they're happier, but much of the time it will be just a case of calming down to try and take some of the heat out of the environment.",
+          "Beth:  Paul thinks we should take time to calm down when we feel aroused, which here means to feel anger or strong disagreement. He said it takes 15 minutes for the amygdala, the part of the brain that experiences emotions, to calm down when we're aroused.",
+          "Neil:  While anger can be motivational – make us more determined and enthusiastic – Paul says people can speak more openly when they're happier, when heat is taken out of the environment. Heat in this context means an intense feeling like anger.",
+          "Beth:  Now, one recent dating experiment looked into what people say they want in an ideal partner according to their dating profile. Researchers found that many single people included details on things like what they want their partner to look like, their height, the political party they vote for, but many also say they want a partner who is open-minded and tolerant of different views. If you are open-minded, you're willing to listen to and consider new ideas.",
+          "Neil:  However, the researchers concluded that while people want a partner to be open-minded and tolerant, they don't want to be very open-minded themselves. So, how can we be more open to getting to know people that we might disagree with? Here's Paul Dolan again, talking to presenter Claudia Hammond of BBC World Service's All in the Mind.",
+          "Paul Dolan:  So, I guess one very obvious answer is to get offline. I mean, to actually just get out more and meet people because it's what political scientists think is the silver bullet. You know, the more you're around people that are different, the more you realise that actually they're not that different, and you become more tolerant and open-minded. So, being around people that are different – I think that's probably the way that we're going to tackle that problem.",
+          "Neil:  Paul says political scientists think the silver bullet is to get offline and meet people. A silver bullet means a simple solution to a complicated problem. By meeting people who have different opinions and beliefs to you, the more you'll realise they're not that different to you at all.",
+          "Beth:  And that could make you more accepting and lead to a society that is less divided. And speaking of divided, isn't it time you revealed the answer to your question, Neil?",
+          "Neil:  Yes, I asked, \"What percentage of the British population believes society is divided, according to a recent poll by the organisation Ipsos?\" Beth I said 50%. Was that correct?\nVOCABULARY divided in disagreement; not together aroused feel a strong emotion like anger or disagreement motivational something that makes us determined and enthusiastic heat an intense feeling, often anger open-minded willing to listen to and consider new ideas silver bullet a simple solution to a complicated problem"
+        ]
+      }
+    },
+    "vocabulary": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "6 vocabulary items",
+      "content": [
+        {
+          "term": "divided",
+          "definition_en": "in disagreement; not together",
+          "definition_zh": "分裂的，有分歧的",
+          "example_en": "80% of the British population believes society is divided."
+        },
+        {
+          "term": "aroused",
+          "definition_en": "feel a strong emotion like anger or disagreement",
+          "definition_zh": "激动的，情绪强烈的",
+          "example_en": "When we feel aroused, it takes 15 minutes for the amygdala to calm down."
+        },
+        {
+          "term": "motivational",
+          "definition_en": "something that makes us determined and enthusiastic",
+          "definition_zh": "激励性的，有动力的",
+          "example_en": "Anger can be motivational, making us more determined."
+        },
+        {
+          "term": "heat",
+          "definition_en": "an intense feeling, often anger",
+          "definition_zh": "激烈的情绪（常指愤怒）",
+          "example_en": "We need to take the heat out of the environment to have better discussions."
+        },
+        {
+          "term": "open-minded",
+          "definition_en": "willing to listen to and consider new ideas",
+          "definition_zh": "思想开明的，愿意接受新观点的",
+          "example_en": "People say they want an open-minded partner, but don't want to be open-minded themselves."
+        },
+        {
+          "term": "silver bullet",
+          "definition_en": "a simple solution to a complicated problem",
+          "definition_zh": "银弹，解决复杂问题的简单方法",
+          "example_en": "Political scientists think meeting people offline is the silver bullet for division."
+        }
+      ]
+    },
+    "expressions": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "4 expressions",
+      "content": [
+        {
+          "expression": "take the heat out of",
+          "example_en": "Calming down helps take the heat out of the environment.",
+          "meaning_en": "to reduce the intensity or anger in a situation",
+          "meaning_zh": "缓和局势，减少紧张气氛"
+        },
+        {
+          "expression": "get offline",
+          "example_en": "One obvious answer is to get offline and meet people in person.",
+          "meaning_en": "to stop using the internet and social media",
+          "meaning_zh": "离开网络，不再使用社交媒体"
+        },
+        {
+          "expression": "tolerant of",
+          "example_en": "People want partners who are tolerant of different views.",
+          "meaning_en": "accepting of different opinions or behaviours",
+          "meaning_zh": "对……宽容的"
+        },
+        {
+          "expression": "react with violence",
+          "example_en": "Some worry it's becoming more common to react with violence when disagreeing.",
+          "meaning_en": "to respond to disagreement using physical force",
+          "meaning_zh": "以暴力回应"
+        }
+      ]
+    },
+    "cultural_notes": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "3 cultural notes",
+      "content": [
+        {
+          "title_en": "British Society Division",
+          "text_en": "According to the Ipsos poll mentioned in the episode, 80% of the British population believes society is divided. This reflects growing concerns about political polarization, social media echo chambers, and the decline of civil discourse in modern society.",
+          "text_zh": "根据节目中提到的益普索民调，80%的英国人口认为社会是分裂的。这反映了人们对政治极化、社交媒体回音室效应以及现代社会文明对话衰退的日益担忧。"
+        },
+        {
+          "title_en": "The Amygdala and Emotions",
+          "text_en": "The amygdala is the part of the brain that processes emotions, particularly fear and anger. Professor Dolan explains that it takes about 15 minutes for the amygdala to calm down after being 'proper aroused' - meaning when we feel strong emotions like anger during disagreements.",
+          "text_zh": "杏仁核是大脑中处理情绪的部分，特别是恐惧和愤怒。Dolan教授解释说，当'真正激动'后——即我们在分歧中感到愤怒等强烈情绪时——杏仁核需要大约15分钟才能平静下来。"
+        },
+        {
+          "title_en": "Social Media Algorithms",
+          "text_en": "The episode discusses how social media algorithms contribute to division by showing users content they already agree with, creating 'echo chambers' where people rarely encounter opposing viewpoints. This makes it harder to develop tolerance for different opinions.",
+          "text_zh": "节目讨论了社交媒体算法如何通过向用户展示他们已经同意的内容来加剧分裂，创造'回音室'，使人们很少遇到相反的观点。这使得更难培养对不同意见的宽容。"
+        }
+      ]
+    },
+    "practice": {
+      "available": true,
+      "status_text": "已生成",
+      "detail": "Practice tasks",
+      "content": [
+        {
+          "question_en": "Comprehension",
+          "prompt_en": "What is the main topic discussed in this episode about 'Is it OK to disagree?'?",
+          "prompt_zh": "本期节目讨论的主题是什么？请用英语简要回答。"
+        },
+        {
+          "question_en": "Discussion",
+          "prompt_en": "Based on the episode, discuss your views on the topic with a partner. What are the key points mentioned?",
+          "prompt_zh": "根据节目内容，与同伴讨论你对这个话题的看法。节目中提到了哪些要点？"
+        },
+        {
+          "question_en": "Vocabulary",
+          "prompt_en": "Use the following words in your own sentences: divided, aroused, motivational.",
+          "prompt_zh": "用以下词汇造句：divided, aroused, motivational。"
+        },
+        {
+          "question_en": "Writing task",
+          "prompt_en": "Write a short paragraph (50-80 words) summarizing what you learned from this episode.",
+          "prompt_zh": "写一段话（50-80词）总结你从本期节目中学到的内容。"
+        }
+      ]
+    }
+  },
+  "files": {
+    "html": "ep_260101_Is_it_OK_to_disagree.html"
+  }
+}
