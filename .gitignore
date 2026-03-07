@@ -28,4 +28,12 @@ logs/
 !.env.example
 
 # Runtime/content data keep out of git
-data/
+
+# keep other data folders ignored unless explicitly force-added
+# Runtime/content data keep out of git
+data/*
+!data/covers/
+data/covers/*
+!data/covers/ep_26*.jpg
+
+# keep other data folders ignored unless explicitly force-added
