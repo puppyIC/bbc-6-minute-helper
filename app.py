@@ -387,7 +387,7 @@ def build_note_preview_html(episode, manifest, selected_modules, back_url):
                     escape(item.get("example_en", "")),
                 )
                 for item in content
-            ) or "<tr><td colspan='3'>暂无内容</td></tr>"
+            ) or "<tr><td colspan='3'>No content</td></tr>"
             sections.append(
                 "<section><h2>{}</h2><table><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead>"
                 "<tbody>{}</tbody></table></section>".format(label, rows)
@@ -401,7 +401,7 @@ def build_note_preview_html(episode, manifest, selected_modules, back_url):
                     escape(item.get("example_en", item.get("example", item.get("usage_en", item.get("usage", ""))))),
                 )
                 for item in content
-            ) or "<tr><td colspan='3'>暂无内容</td></tr>"
+            ) or "<tr><td colspan='3'>No content</td></tr>"
             sections.append(
                 "<section><h2>{}</h2><table><thead><tr><th>Expression</th><th>Meaning</th><th>Example</th></tr></thead>"
                 "<tbody>{}</tbody></table></section>".format(label, rows)
@@ -414,7 +414,7 @@ def build_note_preview_html(episode, manifest, selected_modules, back_url):
                     escape(item.get("text_zh", "")),
                 )
                 for item in content
-            ) or "<li>暂无内容</li>"
+            ) or "<li>No content</li>"
             sections.append(f"<section><h2>{label}</h2><ul class='notes-list'>{items}</ul></section>")
         elif key == "practice" and isinstance(content, list):
             items = "".join(
@@ -424,17 +424,17 @@ def build_note_preview_html(episode, manifest, selected_modules, back_url):
                     escape(item.get("prompt_zh", "")),
                 )
                 for item in content
-            ) or "<li>暂无内容</li>"
+            ) or "<li>No content</li>"
             sections.append(f"<section><h2>{label}</h2><ul class='notes-list'>{items}</ul></section>")
 
-    body = "".join(sections) or "<section><div class='summary'>当前没有可预览的模块。/div></section>"
+    body = "".join(sections) or "<section><div class='summary'>No preview content available.</div></section>"
     back_link = escape(back_url)
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title} - 学习笔记预览</title>
+  <title>{title} - Study Notes Preview</title>
   <style>
     body {{ margin: 0; background: #f7faff; color: #172554; font-family: 'Noto Sans SC', sans-serif; }}
     .page {{ width: min(960px, calc(100% - 32px)); margin: 28px auto 40px; }}
@@ -459,11 +459,11 @@ def build_note_preview_html(episode, manifest, selected_modules, back_url):
   </style>
 </head>
 <body>
-  <a class="back-btn" href="{back_link}" title="返回笔记页面">←/a>
+  <a class="back-btn" href="{back_link}" title="Back to notes">&larr;</a>
   <div class="page">
     <div class="card">
       <h1>{title}</h1>
-      <p class="meta">Episode: {episode_number} · Year: {year}</p>
+      <p class="meta">Episode: {episode_number} &middot; Year: {year}</p>
       {body}
     </div>
   </div>
