@@ -330,7 +330,7 @@ def build_note_modules(episode):
             {
                 **item,
                 "available": bool(module_info.get("available", False)),
-                "status_text": module_info.get("status_text", "已生成" if module_info.get("available") else "暂未生成"),
+                "status_text": module_info.get("status_text", "已生�? if module_info.get("available") else "暂未生成"),
                 "detail": module_info.get("detail", ""),
             }
         )
@@ -427,7 +427,7 @@ def build_note_preview_html(episode, manifest, selected_modules, back_url):
             ) or "<li>暂无内容</li>"
             sections.append(f"<section><h2>{label}</h2><ul class='notes-list'>{items}</ul></section>")
 
-    body = "".join(sections) or "<section><div class='summary'>当前没有可预览的模块。</div></section>"
+    body = "".join(sections) or "<section><div class='summary'>当前没有可预览的模块�?/div></section>"
     back_link = escape(back_url)
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -459,7 +459,7 @@ def build_note_preview_html(episode, manifest, selected_modules, back_url):
   </style>
 </head>
 <body>
-  <a class="back-btn" href="{back_link}" title="返回笔记页面">←</a>
+  <a class="back-btn" href="{back_link}" title="返回笔记页面">�?/a>
   <div class="page">
     <div class="card">
       <h1>{title}</h1>
@@ -581,7 +581,7 @@ def build_index_context(selected_year, page, search_query, selected_topic=""):
     has_query = bool(search_query.strip()) or bool(selected_topic)
 
     if selected_topic and not context["selected_topic_meta"]:
-        context["error"] = "当前主题不存在，请重新选择热门主题。"
+        context["error"] = "当前主题不存在，请重新选择热门主题�?
         context.update(
             episodes=[],
             episodes_by_year=build_year_index(all_episodes),
@@ -597,9 +597,9 @@ def build_index_context(selected_year, page, search_query, selected_topic=""):
 
     if has_query and not filtered_before_year:
         if selected_topic and context["selected_topic_meta"]:
-            context["error"] = f"未找到与主题 '{context['selected_topic_meta']['label']}' 匹配的节目"
+            context["error"] = f"未找到与主题 '{context['selected_topic_meta']['label']}' 匹配的节�?
         else:
-            context["error"] = f"未找到与 '{search_query}' 匹配的节目"
+            context["error"] = f"未找到与 '{search_query}' 匹配的节�?
 
     filtered_episodes = filter_episodes(
         all_episodes,
@@ -718,6 +718,10 @@ def serve_download_legacy(filename):
 def serve_note_file(filename):
     return send_from_directory(NOTES_DIR, filename)
 
+
+@app.route("/healthz")
+def healthz():
+    return Response("ok", mimetype="text/plain"), 200
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -914,3 +918,5 @@ def result():
 
 if __name__ == "__main__":
     app.run(debug=APP_DEBUG, host=APP_HOST, port=APP_PORT)
+
+
